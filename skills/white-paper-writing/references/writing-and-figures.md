@@ -26,7 +26,13 @@ Compile in distinct layers:
 4. **Draft locally:** write each beat as developed prose that adds its assigned information and hands attention forward. Keep claims, qualifications, citations, and registered values together.
 5. **Stitch globally:** delete repeated setup and mini-conclusions, write the joins, alternate abstraction with concrete detail, and control pace. Then write the opening, conclusion, and title against the stable body.
 
+When a finding is hard to follow, ask what the reader needs to know before seeing the evidence, what the evidence shows, and what conclusion it warrants under the stated conditions. Use the answers to revise the passage in place. [Mensh and Kording, Rule 3](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619)
+
 Do not expose every beat as a heading or force uniform depth. Prefer developed prose over enumerative lists when ideas depend on one another. Lead with substance, link evidence to inference explicitly, and keep qualification close to the claim. A paragraph should change the reader's understanding, not merely inventory facts.
+
+When findings carry the argument, use this prompt with the reader brief and relevant evidence. Keep the result in the existing outline. [Mensh and Kording, Rules 7 and 9](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619) · [MIT EECS Communication Lab, Results](https://mitcommlab.mit.edu/eecs/commkit/journal-article-results/)
+
+> State the question the reader needs answered and the strongest answer the evidence supports. For each decisive step, give a one-sentence finding and point to the source passage, calculation, table, or figure that supports it. Include any condition that changes the finding. Sketch decisive exhibits as needed. Put findings in the order the reader needs them. If a step lacks support, narrow the finding or mark the question open. Use each finding as a heading or section opener where the format permits.
 
 ## Technical disclosure
 
@@ -42,6 +48,8 @@ from the stable technical body and cannot substitute for it.
 
 ## Claims in the manuscript
 
+Name the quantity the method actually uses before applying it to the real system. A bus-wait calculation weights the intervals that riders encounter. A published timetable supplies those intervals in a model with exact departures. Field application needs observed departure intervals, because bus bunching changes those intervals even when the printed schedule is regular.
+
 Use citations such as `[@S01]` or `[@S01, p. 12; @S02]`. Source IDs must match the source register. Keep a verified `report_excerpt` for every emitted material claim and include any `required_qualification` in the same paragraph. After revisions, update the excerpt only after rechecking the meaning and evidence.
 
 This exact-excerpt check verifies declared coverage; the evidence reviewer must still detect unregistered claims and overbroad statements elsewhere. Examples and interpretations should be identified appropriately rather than burdened with irrelevant citations.
@@ -49,6 +57,8 @@ This exact-excerpt check verifies declared coverage; the evidence reviewer must 
 ## Figures
 
 Add a figure only when it clarifies a material relationship better than prose or a small table. Record its question, input table, transformation, output file, units, period, and source note in `figures/register.json`. Produce the exhibit from stable analysis outputs. Preserve native vector output for print when appropriate and a raster companion for Word.
+
+Read each decisive exhibit with its caption and without the surrounding prose. The reader should be able to tell what was measured or compared and what the evidence supports. Include the units and any condition that changes the interpretation. State the finding in the title or caption opening when the evidence supports it. [MIT EECS Communication Lab, Figure Design](https://mitcommlab.mit.edu/eecs/commkit/figure-design/)
 
 For processes, systems, dependencies, and decision paths, sketch the information structure in Mermaid first when the tool is available. Keep the editable Mermaid source, then render a publication asset. Minimalist means low visual noise, restrained color, strong grouping, and a single obvious reading path—not sparse information. Let the diagram map relationships while prose explains mechanism, evidence, and consequence; do not duplicate the same content in both.
 
@@ -67,6 +77,8 @@ Revise the semantic graph before polishing its surface:
 3. Narrative pass: read in `sequence`, checking that every beat adds something, follows from what precedes it, and creates a useful handoff. Remove unnecessary recurrence and repair the attention curve.
 4. Recompile: after changing a node, concept, or claim, redraft the smallest affected scope and restitch its neighboring beats. Do not rewrite stable, unrelated passages merely for uniformity.
 5. Surface edit: once meaning and movement are stable, apply [human-writing.md](human-writing.md) to edit paragraphs and sentences for development, continuity, voice, diction, rhythm, and audience fit.
+
+During the narrative pass, read just the title, abstract or opening, headings, and exhibit captions. Check that a reader can recover the question, the main finding, the evidence that supports it, and any qualification that changes its meaning. If the paper has an abstract, check that it answers the same question as the body. Repair the first place where the short reading path loses the thread. [Mensh and Kording, Rules 5 and 7](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619)
 
 Treat changes to causality, quantifiers, attribution, numbers, units, or uncertainty as analytical edits that reopen the affected subtree. Do not let a copyedit silently strengthen a claim. Keep the canonical source authoritative and regenerate exports after accepted edits.
 

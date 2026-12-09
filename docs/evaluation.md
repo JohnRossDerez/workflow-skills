@@ -24,6 +24,14 @@ The writing instructions later added located paragraph-level editing, meaning re
 
 One agent compared three passage pairs with condition labels concealed and presentation order varied. The result was mixed: it preferred the earlier technical evidence example and production explanation, and the revised executive opening. Shortening the technical passages had reduced inferential and operational specificity. Those details were restored and the final paper received a targeted evidence recheck and another fresh-reader check. The passage appraisal predates those restorations; it is not a verdict on the final PDFs.
 
+## December 2026 writing and engineering checks
+
+Two short exercises used the evidence from *A Matter of Course*. An independent agent reader could reconstruct both bus-wait examples in the initial technical draft. The reader flagged that it left the choice between scheduled and observed intervals implicit. The executive draft gave the immediate action and retention decision. It left the owner and criteria for starting a trial implicit. Small revisions put these distinctions beside the decisions they affect.
+
+A second agent compared the four one-page PDFs with version labels concealed and pair order varied. The reader recovered both changes and reported that the numerical examples and qualifications were preserved. This was a paired editorial check with agent readers and one subject area.
+
+The checkpoint-export reader predicted the restored result and failed-publication behavior before running all six tests. Two new extraction tests exercised changes to the live retry setting. The original reference still passed its older checks and failed the new cases. The updated baseline, legacy entry point, and canonical package passed all ten checks.
+
 ## Limits and next use
 
 There was one writing case per audience and condition, agent-only review and incomplete worker-inclusive usage accounting. Serving-model identities were not independently attested. No average quality, causal efficiency, cache savings or intended-human preference claim follows from these results.

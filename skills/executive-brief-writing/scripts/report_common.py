@@ -12,6 +12,7 @@ import subprocess
 MODES = {"investigate", "decide", "explain", "argue"}
 AUDIENCES = {"decision_owner", "sponsor", "oversight_group"}
 FORMATS = {"md", "pdf", "docx"}
+PDF_ENGINES = ("pdflatex", "xelatex", "lualatex", "typst")
 RECORDS = {
     "claims": "evidence/claims.json",
     "sources": "evidence/sources.json",

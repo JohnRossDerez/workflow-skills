@@ -1,5 +1,9 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
+from os import environ
+
+
+_UNSET = object()
 
 
 @dataclass(frozen=True)
@@ -20,9 +24,15 @@ def parse_invoice(record) -> Invoice:
     return Invoice(account, amount)
 
 
-def validate_attempts(attempts):
+def _attempt_count(attempts):
+    if attempts is _UNSET:
+        try:
+            attempts = int(environ.get("INVOICE_DISPATCH_ATTEMPTS", "2"))
+        except ValueError as exc:
+            raise ValueError("INVOICE_DISPATCH_ATTEMPTS must be a positive integer") from exc
     if type(attempts) is not int or attempts < 1:
         raise ValueError("attempts must be a positive integer")
+    return attempts
 
 
 def send_invoice(invoice: Invoice, provider, attempts):
@@ -35,13 +45,13 @@ def send_invoice(invoice: Invoice, provider, attempts):
                 raise
 
 
-def dispatch(record, provider, *, attempts=2):
-    validate_attempts(attempts)
+def dispatch(record, provider, *, attempts=_UNSET):
+    attempts = _attempt_count(attempts)
     return send_invoice(parse_invoice(record), provider, attempts)
 
 
-def dispatch_batch(records, provider, *, attempts=2):
-    validate_attempts(attempts)
+def dispatch_batch(records, provider, *, attempts=_UNSET):
+    attempts = _attempt_count(attempts)
     receipts, rejected = [], []
     for position, record in enumerate(records):
         try:

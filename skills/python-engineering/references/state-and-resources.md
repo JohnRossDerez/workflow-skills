@@ -34,6 +34,14 @@ Specify reuse identity where expensive effects are involved. A record identifier
 
 When consumers require complete artifacts, write to an appropriate temporary destination and publish using the storage system's supported atomic operation or explicit completion protocol. Filesystem replacement is not a universal transaction across files or remote stores. Verify failure behavior at the relevant boundary and preserve an earlier valid result when the contract requires it.
 
+### Checkpoint export example
+
+If a public signature could put resource ownership on either side of the call, sketch both contracts. Walk one successful call and one failure after acquisition through each. Compare the state and cleanup responsibilities the caller must track.
+
+In [run_export](../assets/checkpoint-export/workflow.py), compare `run_export(checkpoint, output, target_step, acquire)` with an API that accepts a caller-owned, already-restored model. The first keeps restoration and closure inside the operation. The second makes the caller responsible for both. Check what each would publish from a completed checkpoint and who would close the model after a failed replacement. The example's docstring also assigns serialization of writers to the caller.
+
+Run `python -m unittest -v test_workflow.py` from the example directory. The tests read the written state, simulate a failed file replacement, and check that cleanup preserves the last valid output. The broken variant shows how a successful export can still contain the wrong weights.
+
 ## Keep verification connected
 
 Exercise the path from selected state through the actual orchestrator to the consumed artifact. Observe state values or artifact identity, not merely a skipped method call. Check release after failures that can occur after acquisition.

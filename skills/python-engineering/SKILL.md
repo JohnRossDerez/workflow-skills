@@ -42,6 +42,37 @@ Compose dependencies at a visible entry point. Introduce interfaces, factories, 
 
 Use abstraction boundaries to reduce the facts needed for each local change. In Python, a computation can consume validated domain values, an adapter can translate a vendor API, and orchestration can select policy and own resource lifecycle. Each boundary should hide a distinct decision and expose the contract needed by its caller. Avoid forwarding layers that only rename the same operation, universal context objects, or splitting by execution order when steps share an invariant. Preserve useful existing boundaries; do not impose this arrangement on every script or create layers merely to divide work among agents. Check the joins as well as the components.
 
+## Document for a reader without session history
+
+Assume a capable senior engineer or a fresh agent session: the reader knows Python but lacks the project's decision history. Use communicative names, types, and cohesive operations to express behavior. Keep durable reasoning beside the code: comments for non-obvious constraints, ordering, tradeoffs, and failure modes; concise docstrings for caller obligations, ownership, side effects, and failure semantics that signatures do not express. Explain facts supported by the actual contract. Update or remove explanations when behavior changes; avoid narrating statements or repeating type annotations.
+
+For example, these names and decomposed operations already explain the execution path. The comment preserves the recovery constraint that a reader would otherwise have to reconstruct across systems:
+
+```python
+def index_next_batch(
+    event_log: EventLog,
+    search_index: SearchIndex,
+    checkpoints: CheckpointStore,
+    consumer: ConsumerId,
+) -> None:
+    last_completed_offset = checkpoints.load(consumer)
+    events = event_log.read_after(last_completed_offset)
+    if not events:
+        return
+
+    index_updates = build_index_updates(events)
+
+    # A crash after indexing but before checkpointing replays this batch.
+    # Index updates must be idempotent; checkpointing first would instead
+    # lose updates if the worker crashed before indexing.
+    search_index.apply_updates_idempotently(index_updates)
+    checkpoints.save(consumer, events[-1].offset)
+```
+
+Keep Markdown lean: reuse existing repository documentation for setup, operation, and decisions spanning modules. Create a separate document only when durable information needs a home beyond individual code locations. Keep temporary investigation and session progress out of permanent code documentation, and avoid duplicating implementation explanations across code and Markdown.
+
+For recovery and publication contracts, see the [checkpoint export example](references/state-and-resources.md#checkpoint-export-example).
+
 ## Preserve behavior through effects and failure
 
 Keep files, databases, HTTP, model calls, clocks, randomness, and process state visible at boundaries. Read configuration once at the appropriate scope and show where the selected policy is consumed.

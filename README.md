@@ -29,7 +29,7 @@ The [design note](docs/design.md) explains this arrangement, how work is delegat
 
 ## Writing helpers
 
-Managed writing projects need Python 3.10+ and Pandoc. PDF output also needs a supported TeX engine. A short executive update can be drafted directly; ordinary managed papers use a reader brief, document plan and evidence records. A dependency graph is available when coordination or repeated impact queries justify it.
+Managed writing projects need Python 3.10+ and Pandoc. PDF output uses a supported TeX engine by default. To opt in to Typst for a new project, install Typst and pass `--pdf-engine typst` during initialization. A short executive update can be drafted directly. Ordinary managed papers use a reader brief, document plan, and evidence records. A dependency graph is available when coordination or repeated impact queries justify it.
 
 ```bash
 python3 skills/white-paper-writing/scripts/init_report_project.py paper \

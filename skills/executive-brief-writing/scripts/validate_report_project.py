@@ -11,7 +11,7 @@ import re
 import subprocess
 
 from report_common import (
-    FORMATS, MODES, RECORDS, TRACKED_DIRS, citation_ids, content_digest,
+    FORMATS, MODES, PDF_ENGINES, RECORDS, TRACKED_DIRS, citation_ids, content_digest,
     image_paths, load_records, local_path, pandoc_ast, read_json,
     rendered_numbers, required_reviews, sha256,
 )
@@ -58,12 +58,19 @@ def validate(project: Path, release: bool = False) -> tuple[list[str], list[str]
         require(config.get("structure") in {"preserve", "flexible"}, "invalid structure")
         require(config.get("approval_policy") in {"adaptive", "gated", "preapproved"}, "invalid approval_policy")
         nonempty(config, ["title"], "project")
-        for field in ("pdf_header", "reference_doc"):
+        for field in ("pdf_header", "typst_header", "reference_doc"):
             if config.get(field):
                 file_exists(config[field], field, tracked=True)
         formats = config.get("formats")
         if not isinstance(formats, list) or not formats or any(fmt not in FORMATS for fmt in formats):
             raise ValueError("formats must be a nonempty list drawn from md,pdf,docx")
+        if "pdf" in formats:
+            engine = config.get("pdf_engine", "pdflatex")
+            require(engine in PDF_ENGINES, "unsupported pdf_engine")
+            if engine == "typst":
+                require(not config.get("pdf_header"), "Typst cannot use pdf_header; select a typst_header")
+            else:
+                require(not config.get("typst_header"), "typst_header requires pdf_engine typst")
         require(len(set(formats)) == len(formats), "duplicate requested formats")
         gates = config.get("gates", [])
         if not isinstance(gates, list):

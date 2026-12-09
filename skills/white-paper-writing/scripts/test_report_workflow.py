@@ -380,6 +380,57 @@ class ReportWorkflowTests(unittest.TestCase):
             build(self.project)
         self.assertEqual((self.project / "output/report.md").read_bytes(), original)
 
+    def test_typst_rejects_tex_header_and_unhandled_raw_tex(self):
+        header = self.project / "assets/header.tex"
+        header.write_text("% TeX header", encoding="utf-8")
+        self.change("project.json", lambda config: config.update(
+            formats=["pdf"], pdf_engine="typst", pdf_header="assets/header.tex"))
+        self.assert_error("Typst cannot use pdf_header")
+        self.change("project.json", lambda config: config.pop("pdf_header"))
+        path = self.project / "report.md"
+        with path.open("a", encoding="utf-8") as report:
+            report.write("\n" + r"\begin{quotation}Raw TeX\end{quotation}" + "\n")
+        with self.assertRaisesRegex(ValueError, "Typst cannot render raw TeX"):
+            build(self.project)
+
+    @unittest.skipUnless(shutil.which("typst"), "Typst required")
+    def test_typst_builds_page_break_math_and_svg_without_changing_other_exports(self):
+        path = self.project / "report.md"
+        with path.open("a", encoding="utf-8") as report:
+            report.write("\n" + r"\newpage" + "\n\n## Second page\n\n$x^2$\n\n"
+                         "![Observed sample](figures/sample.svg)\n")
+        (self.project / "figures/sample.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30">'
+            '<rect x="5" y="5" width="20" height="20" fill="black"/></svg>',
+            encoding="utf-8")
+        write_json(self.project / "figures/register.json", [{
+            "id": "F01", "path": "figures/sample.svg", "data_path": "sources/observations.txt",
+            "source_note": "Source: supplied sample observations.", "units": "systems", "time_basis": "snapshot",
+        }])
+        header = self.project / "assets/preview.typ"
+        header.write_text("#show link: set text(fill: blue)\n", encoding="utf-8")
+        self.change("project.json", lambda config: config.update(
+            formats=["md", "docx", "pdf"], pdf_engine="typst", typst_header="assets/preview.typ"))
+        manifest = build(self.project)
+        self.assertEqual(manifest["pdf_renderer"]["engine"], "typst")
+        self.assertTrue(manifest["pdf_renderer"]["version"].startswith("typst "))
+        output = self.project / "output"
+        originals = {file.name: file.read_bytes() for file in output.iterdir()}
+        self.assertIn(b"Source: supplied sample observations.", originals["report.md"])
+        self.assertIn(b"\\\\newpage", originals["document.json"])
+        self.assertNotIn(b"pagebreak", originals["document.json"])
+        with zipfile.ZipFile(output / "report.docx") as archive:
+            self.assertTrue(any(name.startswith("word/media/") for name in archive.namelist()))
+            self.assertIn(b"Second page", archive.read("word/document.xml"))
+        if shutil.which("pdfinfo"):
+            information = subprocess.run(["pdfinfo", str(output / "report.pdf")],
+                                         text=True, capture_output=True, check=True).stdout
+            self.assertRegex(information, r"Pages:\s+2\b")
+        header.write_text("#unknown-function()\n", encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "pdf build failed; previous outputs preserved"):
+            build(self.project)
+        self.assertEqual({file.name: file.read_bytes() for file in output.iterdir()}, originals)
+
     def test_duplicate_claim_ids_fail(self):
         self.change("evidence/claims.json", lambda rows: rows.append(dict(rows[0])))
         self.assert_error("duplicate IDs")

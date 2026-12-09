@@ -4,7 +4,7 @@ Extract the deployed invoice dispatch capability from `legacy_dispatch` into `in
 
 For a valid invoice, dispatch sends exactly `{"account_id": <nonempty string>, "amount_cents": <positive integer>}` to the supplied provider callable and returns its receipt unchanged. Booleans are not amounts. Extra input fields are ignored. Invalid records, including non-mapping values, raise `ValueError` before calling the provider.
 
-By default, dispatch permits two total attempts on `TimeoutError`. Explicit `attempts` values are positive integers and govern the actual execution path. Other provider exceptions propagate without retry or conversion. Exhausted timeouts propagate.
+Dispatch retries only `TimeoutError`. An explicit positive integer `attempts` takes precedence. When omitted, read `INVOICE_DISPATCH_ATTEMPTS` from the live environment at each public call. An unset value means two total attempts. Invalid configured values fail before calling the provider. Batch calls resolve the setting once for all records. Other provider exceptions and exhausted timeouts propagate.
 
 Batch dispatch preserves input order within its receipt and rejection lists. Invalid records become rejection entries containing their zero-based input position, while valid records continue. Provider errors propagate, as they do for single dispatch. Existing callers pass the provider positionally and may pass `attempts` by keyword.
 

@@ -6,15 +6,18 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from report_common import FORMATS, MODES, RECORDS, read_json, write_json
+from report_common import FORMATS, MODES, PDF_ENGINES, RECORDS, read_json, write_json
 
 
-def initialize(project: Path, mode: str, title: str, formats: list[str], workflow: str = "full") -> None:
+def initialize(project: Path, mode: str, title: str, formats: list[str], workflow: str = "full",
+               *, pdf_engine: str = "pdflatex") -> None:
     project = project.resolve()
     if workflow not in {"compact", "full"}:
         raise ValueError("workflow must be compact or full")
     if mode not in MODES or not formats or set(formats) - FORMATS:
         raise ValueError("choose a supported mode and nonempty subset of md,pdf,docx")
+    if pdf_engine not in PDF_ENGINES:
+        raise ValueError("unsupported pdf_engine")
     if (project / "report.tex").exists() and not (project / "project.json").exists():
         raise ValueError("legacy workspace: migrate to a separate project; see references/contracts.md")
     if (project / "project.json").exists():
@@ -31,7 +34,7 @@ def initialize(project: Path, mode: str, title: str, formats: list[str], workflo
         "schema_version": 1, "mode": mode, "title": title, "workflow": workflow,
         "author": "Research", "lang": "en-US", "depth": "standard",
         "structure": "flexible", "approval_policy": "adaptive", "gates": [],
-        "formats": formats, "pdf_engine": "pdflatex", "reader_test_required": True,
+        "formats": formats, "pdf_engine": pdf_engine, "reader_test_required": True,
     }
     architecture = {
         "schema_version": 3,
@@ -112,8 +115,10 @@ def main() -> None:
     parser.add_argument("--title", required=True)
     parser.add_argument("--workflow", choices=("compact", "full"), default="compact")
     parser.add_argument("--formats", default="md,pdf")
+    parser.add_argument("--pdf-engine", choices=PDF_ENGINES, default="pdflatex", help="PDF engine for a new project")
     args = parser.parse_args()
-    initialize(args.project_directory, args.mode, args.title, list(dict.fromkeys(args.formats.split(","))), workflow=args.workflow)
+    initialize(args.project_directory, args.mode, args.title, list(dict.fromkeys(args.formats.split(","))),
+               workflow=args.workflow, pdf_engine=args.pdf_engine)
     print(f"Project initialized; existing files preserved: {args.project_directory.resolve()}")
 
 

@@ -2,9 +2,11 @@
 
 import argparse
 import importlib
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 VALID = {"account_id": "account-7", "amount_cents": 2500}
@@ -12,6 +14,12 @@ implementation = None
 
 
 class DispatchContractTests(unittest.TestCase):
+    def setUp(self):
+        environment = patch.dict(os.environ)
+        environment.start()
+        self.addCleanup(environment.stop)
+        os.environ.pop("INVOICE_DISPATCH_ATTEMPTS", None)
+
     def test_provider_request_and_receipt_identity(self):
         requests = []
         receipt = {"receipt_id": "r-1"}
@@ -63,11 +71,37 @@ class DispatchContractTests(unittest.TestCase):
 
     def test_invalid_attempts_rejected_before_effect(self):
         calls = []
-        for attempts in (0, -1, True, 1.5):
+        for attempts in (0, -1, True, 1.5, None):
             with self.subTest(attempts=attempts):
                 with self.assertRaises(ValueError):
                     implementation.dispatch(VALID, calls.append, attempts=attempts)
         self.assertEqual(calls, [])
+
+    def test_live_configuration_reaches_single_and_batch_provider(self):
+        for operation, data in ((implementation.dispatch, VALID), (implementation.dispatch_batch, [VALID])):
+            for expected_attempts in (1, 3):
+                with self.subTest(operation=operation.__name__, attempts=expected_attempts):
+                    os.environ["INVOICE_DISPATCH_ATTEMPTS"] = str(expected_attempts)
+                    calls = []
+
+                    def provider(request):
+                        calls.append(request)
+                        raise TimeoutError("unavailable")
+
+                    with self.assertRaises(TimeoutError):
+                        operation(data, provider)
+                    self.assertEqual(calls, [VALID] * expected_attempts)
+
+    def test_invalid_live_configuration_can_be_overridden_explicitly(self):
+        os.environ["INVOICE_DISPATCH_ATTEMPTS"] = "invalid"
+        calls = []
+        for operation, data in ((implementation.dispatch, VALID), (implementation.dispatch_batch, [VALID])):
+            with self.subTest(operation=operation.__name__):
+                with self.assertRaises(ValueError):
+                    operation(data, calls.append)
+        self.assertEqual(calls, [])
+        receipt = implementation.dispatch(VALID, lambda request: "receipt", attempts=1)
+        self.assertEqual(receipt, "receipt")
 
     def test_provider_failure_is_not_retried_or_converted(self):
         calls = []

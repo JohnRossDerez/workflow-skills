@@ -1,4 +1,4 @@
 interface:
   display_name: "White Paper Writing"
   short_description: "Write rigorous internal technical white papers"
-  default_prompt: "Use $white-paper-writing to turn my evidence into an internal technical white paper with a purpose-first architecture, traceable claims, and verified deliverables."
+  default_prompt: "Use $white-paper-writing to answer the central technical question from my evidence, showing how the decisive findings support the answer and where it applies."

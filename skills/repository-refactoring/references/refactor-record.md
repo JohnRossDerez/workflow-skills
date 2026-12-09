@@ -54,9 +54,13 @@ For each check, name the migration defect it would expose, the input/state that 
 - Backup/retention/cleanup action if authorized:
 - Unresolved decisions and cross-slice contradictions:
 
+For a staged cutover, choose one real downstream consumer whose failure would change the migration decision. Use the same input and operator settings to exercise the current path, the proposed path, and the documented rollback in a representative environment. Check the result the consumer receives on each path. If the proposed path writes state, check that the restored path can still read it. Attach the commands, outcomes, and any open rollback risk to the existing capability row before switching the default. See the [package-extraction rehearsal](../assets/package-extraction/CAPABILITY_COMPARISON.md#cutover-within-the-exercise) for a local example.
+
 Record delegated discoveries only if delegation is used. Preserve worker evidence, reconcile discrepancies, and keep canonical dispositions with the main agent. Use Git revisions for source snapshots rather than reproducing commit history here.
 
 ## Capability review view
+
+When a capability reads a live setting, change the setting after the target loads and run each public entry point that should consume it. In the invoice extraction, change `INVOICE_DISPATCH_ATTEMPTS` after import and count real calls to the fixture's provider. The built-in default and an explicit argument can both work while the operator's setting is ignored.
 
 For a material slice, point the reviewer to its existing row/flow note, baseline and target identities, relevant changed interfaces or diff, important modes/defaults, and execution evidence through the consumer. Include unresolved ownership or policy and cross-slice dependencies. Ask whether the reviewer can trace the outcome and distinguish an intended disposition from delivered behavior. This is a view of the canonical record, not another inventory to synchronize.
 

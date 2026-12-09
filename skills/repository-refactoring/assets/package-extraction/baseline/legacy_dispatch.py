@@ -1,4 +1,19 @@
 from collections.abc import Mapping
+from os import environ
+
+
+_UNSET = object()
+
+
+def _attempt_count(attempts):
+    if attempts is _UNSET:
+        try:
+            attempts = int(environ.get("INVOICE_DISPATCH_ATTEMPTS", "2"))
+        except ValueError as exc:
+            raise ValueError("INVOICE_DISPATCH_ATTEMPTS must be a positive integer") from exc
+    if type(attempts) is not int or attempts < 1:
+        raise ValueError("attempts must be a positive integer")
+    return attempts
 
 
 def _request(record):
@@ -13,9 +28,8 @@ def _request(record):
     return {"account_id": account, "amount_cents": amount}
 
 
-def dispatch(record, provider, *, attempts=2):
-    if type(attempts) is not int or attempts < 1:
-        raise ValueError("attempts must be a positive integer")
+def dispatch(record, provider, *, attempts=_UNSET):
+    attempts = _attempt_count(attempts)
     request = _request(record)
     for attempt in range(attempts):
         try:
@@ -25,9 +39,8 @@ def dispatch(record, provider, *, attempts=2):
                 raise
 
 
-def dispatch_batch(records, provider, *, attempts=2):
-    if type(attempts) is not int or attempts < 1:
-        raise ValueError("attempts must be a positive integer")
+def dispatch_batch(records, provider, *, attempts=_UNSET):
+    attempts = _attempt_count(attempts)
     receipts, rejected = [], []
     for position, record in enumerate(records):
         # Validate separately so a provider's ValueError is not a record rejection.

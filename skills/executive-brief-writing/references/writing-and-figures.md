@@ -30,6 +30,10 @@ Do not expose every beat as a heading or reproduce the research process in minia
 
 ## Executive reading surface
 
+If the first page covers several decisions, state what the reader can authorize now and who decides each later step. Put the evidence that would advance or stop the next step beside that decision. For example, a corridor baseline can justify a bus-lane trial if it exposes a delay the lane could address and a result the trial could measure. Retaining the lane requires results from the trial itself.
+
+If the immediate decision is disputed, sketch two first-page openings from the same evidence. Show one opening at a time without explaining the intended answer. Ask what the reader would authorize now and what observation would change that choice. If readers mistake a later decision for today's request, revise the opening at the point where the two decisions blur.
+
 The opening screen or page should make the answer or decision state, why it matters, and requested action
 recoverable without reading the appendix. For a decision, identify the owner, recommendation, alternatives
 including no action, decisive reasons, horizon, material risks, and conditions that could reverse the choice.

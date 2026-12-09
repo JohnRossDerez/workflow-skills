@@ -4,7 +4,11 @@ Compact and full projects share the evidence, artifact and review-freshness chec
 
 ## Build prerequisites and behavior
 
-Helpers need Python 3.10+ and Pandoc; PDF also needs the selected TeX engine. Word generation uses Pandoc's default document or a project-owned `reference_doc`. PDF styling can use a project-owned `pdf_header`. English PDFs use TeX's default English support; other languages may require the relevant TeX language packages and fonts. No API key, model SDK, or separate orchestration service is required.
+Helpers need Python 3.10+ and Pandoc. PDF generation also needs the selected engine on PATH. Word generation uses Pandoc's default document or a project-owned `reference_doc`. TeX PDFs can use a project-owned `pdf_header`. English TeX PDFs use the engine's default English support. Other languages can require additional language packages and fonts.
+
+For a new Typst project, pass `--pdf-engine typst` to `init_report_project.py`. For an existing project, set `"pdf_engine": "typst"` in `project.json`. Use a Pandoc version with a Typst writer. To style a Typst PDF, set `"typst_header": "assets/report.typ"` and remove any `pdf_header`. The same `report.md` supplies each requested format.
+
+The Typst PDF build converts standalone `\newpage` commands to page breaks. Other raw TeX blocks and inlines raise an error. Write equations as Pandoc Markdown math. The build manifest records the selected PDF engine and the Typst version.
 
 Preflight checks records and paths. Unsupported or unverified emitted claims are warnings during drafting and errors at release. A build is allowed for review before evidence is complete, but it is not a release pass. All requested formats must build before output replacement. Run analysis scripts separately before the build; the helper does not execute source-provided code automatically.
 

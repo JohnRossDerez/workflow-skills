@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -11,8 +12,22 @@ import shutil
 import subprocess
 import tempfile
 
-from report_common import content_digest, content_files, load_records, local_path, prepare_document, read_json, sha256, write_json
+from report_common import content_digest, content_files, load_records, local_path, nodes, prepare_document, read_json, sha256, write_json
 from validate_report_project import validate
+
+
+def typst_document(ast: dict) -> dict:
+    document = deepcopy(ast)
+    for node in nodes(document):
+        if node.get("t") not in {"RawBlock", "RawInline"}:
+            continue
+        syntax, text = node["c"]
+        if syntax in {"tex", "latex"}:
+            if node["t"] == "RawBlock" and text.strip() == r"\newpage":
+                node["c"] = ["typst", "#pagebreak(weak: true)"]
+            else:
+                raise ValueError(f"Typst cannot render raw TeX: {text[:80]!r}. Use portable Pandoc Markdown.")
+    return document
 
 
 def build(project: Path) -> dict:
@@ -31,27 +46,39 @@ def build(project: Path) -> dict:
     output = project / "output"
     output.mkdir(exist_ok=True)
     version = subprocess.run(["pandoc", "--version"], text=True, encoding="utf-8", capture_output=True, check=True).stdout.splitlines()[0]
+    engine = config.get("pdf_engine", "pdflatex") if "pdf" in config["formats"] else None
+    pdf_renderer = {"engine": engine} if engine else None
     with tempfile.TemporaryDirectory(prefix="report_build_") as temporary:
         stage = Path(temporary)
         document = stage / "document.json"
         write_json(document, ast)
+        pdf_document = document
+        if engine == "typst":
+            pdf_document = stage / "typst.json"
+            write_json(pdf_document, typst_document(ast))
+            try:
+                renderer = subprocess.run(["typst", "--version"], text=True, encoding="utf-8", capture_output=True, check=True)
+            except FileNotFoundError as exc:
+                raise ValueError("Typst is required for pdf_engine typst; put typst on PATH.") from exc
+            pdf_renderer["version"] = renderer.stdout.strip()
         logs = []
         for fmt in config["formats"]:
             destination = stage / f"report.{fmt}"
-            command = ["pandoc", str(document), "--from=json", "--standalone", f"--output={destination}"]
+            source = pdf_document if fmt == "pdf" else document
+            command = ["pandoc", str(source), "--from=json", "--standalone", f"--output={destination}"]
             # TeX defaults to English. Avoid requiring optional babel language
             # packs merely for an English locale; preserve locale in other formats.
-            if config.get("lang") and (fmt != "pdf" or not config["lang"].startswith("en")):
+            if config.get("lang") and (fmt != "pdf" or engine == "typst" or not config["lang"].startswith("en")):
                 command.append(f"--metadata=lang:{config['lang']}")
             if fmt == "md":
                 command.extend(["--to=gfm", "--wrap=none"])
             elif fmt == "pdf":
-                engine = config.get("pdf_engine", "pdflatex")
-                if engine not in {"pdflatex", "xelatex", "lualatex"}:
-                    raise ValueError("unsupported pdf_engine")
-                command.extend([f"--pdf-engine={engine}", "--variable=geometry:margin=0.8in", "--variable=fontsize:11pt"])
-                if config.get("pdf_header"):
-                    command.append(f"--include-in-header={local_path(project, config['pdf_header'])}")
+                command.extend([f"--pdf-engine={engine}", "--variable=fontsize:11pt"])
+                header_field = "typst_header" if engine == "typst" else "pdf_header"
+                if engine != "typst":
+                    command.append("--variable=geometry:margin=0.8in")
+                if config.get(header_field):
+                    command.append(f"--include-in-header={local_path(project, config[header_field])}")
             elif fmt == "docx" and config.get("reference_doc"):
                 command.append(f"--reference-doc={local_path(project, config['reference_doc'])}")
             result = subprocess.run(command, cwd=project, text=True, encoding="utf-8", capture_output=True)
@@ -76,6 +103,8 @@ def build(project: Path) -> dict:
             "artifacts": {f"output/report.{fmt}": sha256(output / f"report.{fmt}") for fmt in config["formats"]},
             "toolchain": {name: sha256(Path(__file__).parent / name) for name in ("report_common.py", "build_report.py")},
         }
+        if pdf_renderer:
+            manifest["pdf_renderer"] = pdf_renderer
         write_json(output / "build.json", manifest)
     return manifest
 

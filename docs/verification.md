@@ -1,6 +1,6 @@
 # Verification
 
-Run the writing helper suites from the repository root. They use Python's standard library and Pandoc; rendered PDF builds also need a supported TeX engine.
+Run the writing helper suites from the repository root. They use Python's standard library and Pandoc. Put `typst` and `pdflatex` on PATH to exercise both PDF paths.
 
 ```bash
 python3 skills/white-paper-writing/scripts/test_report_workflow.py
@@ -13,7 +13,7 @@ python3 skills/executive-brief-writing/scripts/test_review_recording.py
 
 The review-recording suites use only the standard library. They exercise the actual recorder with a synthetic persisted build fixture: separate notes stay bound after journal appends, and journal path aliases are rejected without mutation. They do not establish rendering or semantic review quality. Without Pandoc, the full-workflow suites skip their tests and the compact suites run only initialization checks; report executed and skipped counts separately.
 
-The examples are managed compact projects. To check their records and current-artifact freshness:
+The examples are managed compact projects. To check their records and current-artifact freshness, use the helpers recorded by the build:
 
 ```bash
 python3 skills/white-paper-writing/scripts/validate_report_project.py \
@@ -22,7 +22,7 @@ python3 skills/executive-brief-writing/scripts/validate_report_project.py \
   examples/executive-brief --release
 ```
 
-These checks do not independently reperform the recorded source review or reader test. To revise a project, update its evidence and affected manuscript, rebuild, perform actual reviews and record the new results. Updating fingerprints alone is insufficient.
+These checks use the recorded source review and reader test. The published October examples retain their original artifacts and build records from commit `c9754a8`. A newer build helper reports those records as stale. To release with newer helpers, rebuild, review the new artifacts, and record the actual results.
 
 The refactoring inventory helper is read-only:
 

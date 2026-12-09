@@ -57,11 +57,18 @@ def run_export(
     target_step: int,
     acquire: Callable[[], Model] = Model,
 ) -> None:
+    """Publish restored state, advancing it only when the checkpoint is behind.
+
+    Own and close the model returned by acquire. A restore, training, or
+    publication failure leaves an existing output in place. The caller must
+    serialize writers to the same output path.
+    """
     if type(target_step) is not int or target_step < 0:
         raise ValueError("target step must be a nonnegative integer")
     snapshot = load_snapshot(checkpoint)
     model = acquire()
     try:
+        # A completed checkpoint skips training and still needs its saved weights.
         model.restore(snapshot)
         if model.step < target_step:
             model.train_to(target_step)
