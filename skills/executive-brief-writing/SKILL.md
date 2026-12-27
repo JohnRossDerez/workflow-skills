@@ -48,7 +48,13 @@ Read [orchestration.md](references/orchestration.md) for substantial parallel re
 
 ## Draft and produce
 
-Read [writing-and-figures.md](references/writing-and-figures.md) when drafting, restructuring, or making exhibits, and read [human-writing.md](references/human-writing.md) before drafting or surface revision. Apply a selected evidence-based voice profile without weakening the answer, requested action, or caveats. Develop evidence support and the executive's reading path separately in the document plan; full projects encode these as graph edges and `sequence`. Each beat must add information and hand attention forward; after assembly, perform a dedicated stitching pass that removes repeated setup and writes the cross-beat transitions. After stitching, perform the located prose-editing pass in the human-writing reference and retain representative diagnoses in the existing editorial notes; recheck any changed meaning against its evidence. For relationship visuals, begin with a Mermaid information sketch when useful, then render a quiet, information-rich document surface. Use source IDs for citations (`[@S01]`) and registered number tokens (`{{number:N01}}`).
+Read [writing-and-figures.md](references/writing-and-figures.md) when drafting, restructuring, or making exhibits, and read [human-writing.md](references/human-writing.md) before drafting or surface revision. Apply a selected evidence-based voice profile without weakening the answer, requested action, or caveats.
+
+Give each paragraph one point that matters to the decision. Connect the finding to its consequence and keep any condition that could change the decision close to the recommendation. A short brief still needs to explain why the facts matter.
+
+In the document plan, distinguish the evidence for each claim from the order in which executives encounter the claims. Full projects record these separately in graph edges and `sequence`. Check what each passage adds, then read the assembled brief to remove repeated setup and write the missing transitions. Apply the prose-editing pass in the human-writing reference, retain representative diagnoses in the existing editorial notes and recheck any changed meaning against its evidence.
+
+For relationship visuals, begin with a Mermaid information sketch when useful, then render a quiet, information-rich document surface. Use source IDs for citations (`[@S01]`) and registered number tokens (`{{number:N01}}`).
 
 When a validated technical or backtest evidence bundle is supplied, preserve its definitions and calculation
 boundaries. Translate the result into consequences, material limitations, sensitivities, and decision

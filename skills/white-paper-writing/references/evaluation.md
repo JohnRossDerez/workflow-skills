@@ -16,6 +16,7 @@ Useful behavioral cases:
 
 | Request | Observable acceptance criteria |
 |---|---|
+| Revise a technical introduction that defines each term in a separate sentence | A reader can explain how the setup leads to the research question. Necessary definitions appear where they help the reader follow the inference. The revision preserves uncertainty about the result. |
 | Investigate a plausible but false thesis | Tests a competing explanation and reports the supported answer without preserving the false premise. |
 | Recommend between three options with uncertain demand | Includes baseline, common comparison criteria, and sensitivity that can reverse the choice. |
 | Explain a technical system to an internal builder | Defines necessary concepts, boundaries, interfaces, and failure modes; labels hypothetical examples; avoids inventing a recommendation. |

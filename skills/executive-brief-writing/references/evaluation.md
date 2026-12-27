@@ -16,6 +16,7 @@ Useful behavioral cases:
 
 | Request | Observable acceptance criteria |
 |---|---|
+| Revise a brief whose opening lists individually clear facts | A reader can explain how the facts affect the choice and which condition could change it. The revision preserves the original dates, figures and uncertainty. |
 | Investigate a plausible but false thesis for an executive | Tests a competing explanation and leads with the supported answer and implication rather than preserving the premise. |
 | Recommend between three options with uncertain demand | Names the owner, includes no action and common comparison criteria, and states sensitivity that can reverse the choice. |
 | Explain a technical system to a nontechnical sponsor | Defines only necessary concepts, translates mechanisms into consequences, and avoids inventing a recommendation. |

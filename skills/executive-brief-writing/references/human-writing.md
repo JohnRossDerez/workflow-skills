@@ -20,7 +20,7 @@ Use language the executive audience already uses. Introduce an unfamiliar term b
 
 ## Write developed prose
 
-- State the paragraph's point or consequence early, then supply the explanation, evidence, implication, or qualification needed to trust it. Do not turn every paragraph into a slogan or identical template.
+- Develop one decision-relevant point per paragraph. Give the answer early and show why the evidence warrants it. A request for action can stand alone when its rationale is already clear.
 - Prefer concrete subjects and precise verbs. Name the owner of an action when ownership matters; use passive voice deliberately when the actor is unknown or immaterial.
 - Keep qualifications close to the claims they limit. Compression must never increase certainty, causality, or generality beyond the evidence.
 - Make transitions express the actual logical relationship. Remove canned transitions, throat-clearing, and repeated mini-conclusions.
@@ -30,6 +30,20 @@ Use language the executive audience already uses. Introduce an unfamiliar term b
 - Synthesize source ideas in independent language and structure. Use exact source wording only for a necessary, marked quotation; citation does not make close paraphrase acceptable.
 - Repeat a detail only to aid recall after meaningful distance, reinterpret it, use it in a decision, or close a deliberate thread. Otherwise treat it as established context.
 - Prefer prose for a developed line of thought. Use bullets, tables, headings, or callouts only when the material is genuinely parallel, sequential, or easier to compare in that form.
+
+### When clear sentences leave the reasoning implicit
+
+When a paragraph reads like a list of facts, look for repeated sentence openings or a chain of definitions in which each sentence merely explains a word from the last. Keep the steps needed to follow the argument. Fold familiar background into the sentence where it matters or omit it.
+
+In this hypothetical draft, the reader has to compare the dates to discover the tradeoff.
+
+> The supplier offers a discount. It requires a two-year commitment. The offer expires on Friday. The audit is due the following Monday.
+
+The revision puts the timing in the context of the commitment.
+
+> Securing the discount would require a two-year commitment by Friday, before the audit is due the following Monday.
+
+Let the logic determine sentence length. Keep a short sentence when it gives a conclusion the emphasis it deserves, and split a longer one if the reader has to untangle several claims. Use causal language only when the evidence supports it.
 
 ## Resist model-default prose
 
@@ -54,7 +68,7 @@ For an important revision, test the actual artifact with a fresh reader. Ask wha
 ## Revise in distinct passes
 
 1. **Meaning:** verify the paragraph's point, support, implication, and qualification against the plan or, in a full project, its tree node.
-2. **Development:** check that each sentence advances the point and gives the executive enough explanation to evaluate the conclusion.
+2. **Development:** ask what the facts mean for the decision. If the executive must compare dates or connect a condition to its consequence unaided, make that relationship explicit. Preserve genuinely independent items in a list when that makes them easier to compare.
 3. **Voice and diction:** replace generic or inflated language with concrete consequence and action language; preserve useful authorial texture.
 4. **Rhythm and continuity:** read in sequence and, when practical, aloud. Repair monotonous cadence, abrupt joins, excessive parenthesis, and accidental repetition without changing meaning.
 5. **Copyedit:** correct grammar, spelling, punctuation, and house style only after semantic editing is stable.

@@ -20,7 +20,7 @@ Use the vocabulary of the work and the intended technical community. Explain a t
 
 ## Write developed prose
 
-- State the point of a paragraph early, then develop it with the mechanism, evidence, example, implication, or qualification the reader needs. Do not force every paragraph into an identical template.
+- Establish the paragraph's point early and develop it through the evidence or mechanism. Introduce a definition where it helps the reader understand the problem or follow the argument. Give the most space to the inference the reader would otherwise have to supply.
 - Prefer concrete subjects and precise verbs. Use active voice when the actor or responsibility matters; use passive voice deliberately when the process or result matters more or the actor is unknown.
 - Keep qualifications close to the claims they limit. Fluency must never increase certainty, causality, or generality beyond the evidence.
 - Make transitions express the actual logical relationship. Remove canned transitions, throat-clearing, and repeated mini-conclusions.
@@ -30,6 +30,20 @@ Use the vocabulary of the work and the intended technical community. Explain a t
 - Synthesize source ideas in independent language and structure. Use exact source wording only for a necessary, marked quotation; citation does not make close paraphrase acceptable.
 - Repeat a detail only to aid recall after meaningful distance, reinterpret it, use it in a decision, or close a deliberate thread. Otherwise treat it as established context.
 - Prefer prose for a developed line of thought. Use a list, table, heading, or callout when the material is genuinely parallel, sequential, or easier to compare in that form.
+
+### When clear sentences leave the reasoning implicit
+
+When a paragraph reads like a list of facts, look for repeated sentence openings or a chain of definitions in which each sentence merely explains a word from the last. Keep the steps needed to follow the argument. Fold familiar background into the sentence where it matters or omit it.
+
+In this hypothetical draft, the reader has to work out why a missing reply matters.
+
+> A client sends a request to create a record. The request times out. A timeout means the client received no reply in time. The server may have saved the record. The client retries. A duplicate is possible.
+
+The revision identifies what the client cannot infer from the timeout and explains when a retry can create a duplicate.
+
+> When a request to create a record times out, the client retries without knowing whether the server saved the record. If the first write succeeded, the retry can create a duplicate.
+
+Let the logic determine sentence length. Keep a short sentence when it gives a conclusion the emphasis it deserves, and split a longer one if the reader has to untangle several claims. Use causal language only when the evidence supports it.
 
 ## Resist model-default prose
 
@@ -54,7 +68,7 @@ For an important revision, test the actual artifact with a fresh reader. Ask wha
 ## Revise in distinct passes
 
 1. **Meaning:** verify the paragraph's governing point, evidence, inference, and qualification against the plan or, in a full project, its tree node.
-2. **Development:** check that each sentence advances the point and that the paragraph gives enough explanation to earn its conclusion.
+2. **Development:** ask what the reader can now infer and which premise makes that inference possible. If the prose explains a familiar term at length but leaves the inference implicit, spend those words on the missing connection.
 3. **Voice and diction:** replace generic or inflated language with domain-appropriate nouns and verbs; preserve useful authorial texture.
 4. **Rhythm and continuity:** read in sequence and, when practical, aloud. Repair monotonous cadence, abrupt joins, excessive parenthesis, and accidental repetition without changing meaning.
 5. **Copyedit:** correct grammar, spelling, punctuation, and house style only after semantic editing is stable.
